@@ -135,9 +135,7 @@ const image = 'https://seamcertification.org/hero.png'
         <form id="notify" class="notify" novalidate>
           <p class="notify-title">Be the first to know.</p>
           <div class="notify-fields">
-            <input type="text" name="firstname" placeholder="First name" autocomplete="given-name" required aria-label="First name" />
-            <input type="text" name="lastname" placeholder="Last name" autocomplete="family-name" required aria-label="Last name" />
-            <input type="email" name="email" placeholder="Email" autocomplete="email" required aria-label="Email address" class="wide" />
+            <input type="email" name="email" placeholder="Your email" autocomplete="email" required aria-label="Email address" />
             <button type="submit">Notify me</button>
           </div>
           <p class="notify-status" role="status" aria-live="polite"></p>
@@ -232,8 +230,7 @@ const image = 'https://seamcertification.org/hero.png'
         color: var(--seam-200);
         margin-bottom: 0.875rem;
       }
-      .notify-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
-      .notify-fields .wide { grid-column: 1 / -1; }
+      .notify-fields { display: grid; grid-template-columns: 1fr; gap: 0.625rem; }
       .notify input {
         font: inherit;
         font-size: 0.9375rem;
@@ -248,7 +245,6 @@ const image = 'https://seamcertification.org/hero.png'
       .notify input::placeholder { color: rgba(176, 205, 213, 0.6); }
       .notify input:focus { outline: none; border-color: var(--gold-400); background: rgba(255, 255, 255, 0.1); }
       .notify button {
-        grid-column: 1 / -1;
         font: inherit;
         font-size: 0.9375rem;
         font-weight: 500;
@@ -265,9 +261,7 @@ const image = 'https://seamcertification.org/hero.png'
       .notify button:disabled { opacity: 0.6; cursor: wait; }
       .notify button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
       @media (min-width: 640px) {
-        .notify-fields { grid-template-columns: 1fr 1fr auto; }
-        .notify-fields .wide { grid-column: 1 / 3; }
-        .notify button { grid-column: 3; grid-row: 2; }
+        .notify-fields { grid-template-columns: 1fr auto; }
       }
       .notify-status { margin-top: 0.75rem; font-size: 0.9375rem; min-height: 1.4em; }
       .notify-status.ok { color: var(--gold-300); font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.125rem; }
@@ -302,10 +296,8 @@ const image = 'https://seamcertification.org/hero.png'
           e.preventDefault();
           var d = new FormData(form);
           var email = (d.get('email') || '').trim();
-          var firstname = (d.get('firstname') || '').trim();
-          var lastname = (d.get('lastname') || '').trim();
-          if (!firstname || !lastname || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            say('Please add your name and a valid email.', false);
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            say('Please enter a valid email.', false);
             return;
           }
           button.disabled = true;
@@ -318,8 +310,6 @@ const image = 'https://seamcertification.org/hero.png'
                 body: JSON.stringify({
                   fields: [
                     { objectTypeId: '0-1', name: 'email', value: email },
-                    { objectTypeId: '0-1', name: 'firstname', value: firstname },
-                    { objectTypeId: '0-1', name: 'lastname', value: lastname },
                   ],
                   context: { pageUri: window.location.href, pageName: 'Holding Page' },
                 }),
